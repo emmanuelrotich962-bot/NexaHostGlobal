@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#071522"><meta name="description" content="NexaHostGlobal customer dashboard design preview.">
 <title>Customer dashboard | NexaHostGlobal</title>
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/dashboard.css">
-<script src="assets/js/main.js" defer></script><script src="assets/js/dashboard.js" defer></script>
+<script src="assets/js/main.js" defer></script><script type="module" src="assets/js/dashboard.js"></script>
 </head>
 <body>
 <div class="topline"></div>
@@ -16,8 +16,8 @@
 <a class="button button-small nav-action" href="account.html">Account preview</a>
 </div></header>
 <main class="container dashboard-page">
-<section class="dashboard-heading"><div><p class="eyebrow">Customer workspace</p><h1>Dashboard <span>overview</span></h1><p class="dashboard-subtitle">A single place to view the services and support linked to your account.</p></div><span class="status-label">Design preview</span></section>
-<div class="dashboard-warning" role="note"><strong>Preview only:</strong> This dashboard is not connected to customer accounts, billing, domains, hosting servers or support systems. No live service data is displayed.</div>
+<section class="dashboard-heading"><div><p class="eyebrow">Customer workspace</p><h1>Dashboard <span>overview</span></h1><p class="dashboard-subtitle">A single place to view the services and support linked to your account.</p></div><div class="dashboard-account"><span id="customer-identity">Checking account…</span><button class="button button-small" id="sign-out" type="button">Sign out</button></div></section>
+<div class="dashboard-warning" id="dashboard-status" role="status" aria-live="polite">Checking your secure customer session… Domain, hosting and billing records will appear after those services are integrated.</div>
 <div class="dashboard-shell">
 <aside class="dashboard-sidebar"><div class="sidebar-user"><span class="preview-avatar">NG</span><div><strong>Customer account</strong><small>Sample workspace</small></div></div>
 <nav class="dashboard-menu" aria-label="Dashboard sections">
