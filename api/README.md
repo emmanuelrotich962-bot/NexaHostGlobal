@@ -1,29 +1,66 @@
 # NexaHostGlobal API
 
-This directory contains the first deployable API service.
+Node.js API foundation for the NexaHostGlobal website. It uses Node.js built-in modules and currently has no third-party runtime dependencies.
 
-## Endpoints
+## Implemented endpoints
 
-- `GET /health` — service health check.
-- `GET /api/v1/status` — API version and implemented capability flags.
+- `GET /health` — Render-compatible health check.
+- `GET /api/v1/status` — API version and accurately reported capability flags.
+- Unknown routes return a structured JSON 404.
+- Unsupported methods on known endpoints return a structured JSON 405.
+
+## Runtime protections
+
+- Unique request ID returned in the `X-Request-Id` header and JSON response.
+- Exact-origin CORS allowlist. Configure one or more origins using comma-separated `SITE_ORIGINS`; `SITE_ORIGIN` remains supported for compatibility.
+- Fixed-window per-client rate limiting with `429` and `Retry-After`.
+- Expired rate-limit buckets are cleaned up; the bucket count is bounded.
+- Proxy client IP handling is opt-in with `TRUST_PROXY=true`. On Render, the API uses the final address appended to `X-Forwarded-For`.
+- Bounded Node HTTP request/header/keep-alive timeouts.
+- Graceful shutdown on SIGTERM and SIGINT.
+- Security-oriented response headers and no-store API responses.
 
 ## Run locally
 
+Requires Node.js 20 or newer.
+
 ```bash
-cd api
 npm start
 ```
 
-The service uses Node.js built-in modules and requires Node.js 20 or newer.
+The API listens on `PORT` (default `10000`) and binds to `0.0.0.0`.
+
+## Test
+
+From the repository root:
+
+```bash
+npm test
+npm run check
+```
+
+Or from this directory:
+
+```bash
+npm test
+npm run check
+```
+
+The tests use Node's built-in test runner and do not require external services.
 
 ## Render configuration
 
-- Root directory: `api`
+The existing Render API service is linked to the repository root and currently uses:
+
 - Runtime: Node
 - Build command: `npm install`
 - Start command: `npm start`
-- Environment variable: `SITE_ORIGIN=https://nexahostglobal-site.onrender.com`
+- Health check path: set to `/health`
+- `SITE_ORIGIN=https://nexahostglobal-site.onrender.com`
+- `TRUST_PROXY=true`
 
-## Important
+Keep the current service and repository connection; do not create a duplicate API service.
 
-This is an API foundation, not yet a customer production backend. Authentication, persistent database storage, payment processing, admin authorization and hosting provisioning remain disabled until their secure integrations are implemented and tested. Do not send customer passwords, payment details or secrets to these starter endpoints.
+## Not yet implemented
+
+This is an API foundation, not a production customer-hosting backend. Customer authentication, persistent database storage, payments, admin authorization, domain registrar integration, hosting provisioning, invoices and support-ticket workflows are not implemented. Do not send customer passwords, payment details or secrets to the current endpoints.
