@@ -1,12 +1,16 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const configReady = firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY" &&
+const configReady = Boolean(firebaseConfig.apiKey && firebaseConfig.appId) &&
+  firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY" &&
   firebaseConfig.appId !== "PASTE_FIREBASE_WEB_APP_ID";
 const status = document.getElementById("dashboard-status");
 const identity = document.getElementById("customer-identity");
+const sidebarName = document.getElementById("customer-sidebar-name");
+const sidebarEmail = document.getElementById("customer-sidebar-email");
+const avatar = document.getElementById("customer-avatar");
 const signOutButton = document.getElementById("sign-out");
 const profileForm = document.getElementById("profile-form");
 const profileName = document.getElementById("profile-name");
@@ -84,7 +88,7 @@ if (!configReady) {
   identity.textContent = "Setup required";
   signOutButton.disabled = true;
 } else {
-  const app = initializeApp(firebaseConfig);
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   const auth = getAuth(app);
   db = getFirestore(app);
 
@@ -95,6 +99,9 @@ if (!configReady) {
     }
     currentUser = user;
     identity.textContent = user.displayName || user.email || "Customer";
+    if (sidebarName) sidebarName.textContent = user.displayName || "Customer account";
+    if (sidebarEmail) sidebarEmail.textContent = user.email || "Signed in";
+    if (avatar) avatar.textContent = (user.displayName || user.email || "NG").trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
     await loadTickets(user);
     profileName.value = user.displayName || "";
     profileEmail.value = user.email || "";
@@ -169,6 +176,8 @@ if (!configReady) {
       }
       await updateProfile(currentUser, { displayName });
       identity.textContent = displayName;
+      if (sidebarName) sidebarName.textContent = displayName;
+      if (avatar) avatar.textContent = displayName.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
       profileMessage("Your profile has been saved.");
     } catch (error) {
       const message = error?.code === "permission-denied"
