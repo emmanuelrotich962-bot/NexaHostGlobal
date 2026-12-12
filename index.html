@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="NexaHostGlobal — domains, hosting and tools for building online.">
+  <title>NexaHostGlobal | Build your place online</title>
+  <style>
+    :root{color-scheme:dark;--bg:#081522;--panel:#10243a;--muted:#a9bdce;--text:#f5f8fb;--accent:#43d6bd;--line:#29445b}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 80% 0%,#173a50 0,transparent 42%),var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}
+    .brand{font-size:1.25rem;font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:.95rem}
+    .hero{padding:86px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+    h1{font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.04;letter-spacing:-2px;margin:16px 0}.lead{color:var(--muted);font-size:1.1rem;max-width:620px}
+    .searchbox{margin-top:30px;background:#fff;padding:7px;border-radius:14px;display:flex;gap:8px;box-shadow:0 18px 50px #0005}.searchbox input{flex:1;min-width:0;border:0;padding:13px;color:#142537;font-size:1rem;outline:0}.searchbox button,.btn{border:0;border-radius:10px;padding:13px 19px;background:var(--accent);color:#06251f;font-weight:800;cursor:pointer}
+    .note{font-size:.82rem;color:var(--muted);margin-top:10px}.visual{background:linear-gradient(145deg,#173c53,#10243a);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 28px 70px #0004}
+    .visual-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.domain-card{margin-top:24px;padding:22px;background:#081522;border:1px solid var(--line);border-radius:16px}.domain-card strong{display:block;font-size:1.55rem}.pill{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:30px;background:#43d6bd20;color:var(--accent);font-size:.78rem}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:28px 0 76px}.feature{padding:22px;border:1px solid var(--line);background:#10243a99;border-radius:16px}.feature h3{margin:0 0 8px}.feature p{color:var(--muted);margin:0;font-size:.94rem}
+    footer{border-top:1px solid #ffffff18;padding:24px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 35px}.navlinks{gap:12px;font-size:.82rem}.features{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="/">NexaHost<span>Global</span></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#domains">Domains</a><a href="#hosting">Hosting</a><a href="#about">About</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="domains">
+      <div>
+        <div class="eyebrow">Your digital home starts here</div>
+        <h1>Build your place on the internet.</h1>
+        <p class="lead">A new global platform for domain discovery, web hosting and the tools you need to grow online.</p>
+        <form class="searchbox" id="domain-search">
+          <input id="domain" name="domain" type="text" placeholder="Search a domain, e.g. yourbrand.com" aria-label="Domain name" required>
+          <button type="submit">Explore domains</button>
+        </form>
+        <p class="note" id="search-note">Domain availability and registration are being connected to authorised providers. No live availability result is shown yet.</p>
+      </div>
+      <aside class="visual" aria-label="Platform preview">
+        <div class="visual-top"><span>NEXAHOSTGLOBAL</span><span>PLATFORM PREVIEW</span></div>
+        <div class="domain-card"><span class="eyebrow">One place to begin</span><strong>Your domain. Your website.</strong><span class="pill">Platform setup in progress</span></div>
+        <div class="domain-card"><strong>Domains · Hosting · DNS</strong><span style="color:var(--muted)">A connected toolkit for your online journey.</span></div>
+      </aside>
+    </section>
+    <section class="features" id="hosting">
+      <article class="feature"><h3>Domain discovery</h3><p>Explore popular domain extensions. Live availability checks will appear after provider integration.</p></article>
+      <article class="feature"><h3>Web hosting</h3><p>Plan and manage website hosting from one customer workspace as services become available.</p></article>
+      <article class="feature" id="about"><h3>Built with care</h3><p>Security, transparent service information and reliable support are part of the platform foundation.</p></article>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> NexaHostGlobal</span><span>Domains · Hosting · Digital services</span></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('domain-search').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const value = document.getElementById('domain').value.trim();
+      if (!value) return;
+      document.getElementById('search-note').textContent = 'Thanks — "' + value + '" is ready for checking once an authorised domain provider is connected. This preview does not claim availability or accept orders.';
+    });
+  </script>
+</body>
+</html>
