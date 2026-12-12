@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#071522"><meta name="description" content="Secure NexaHostGlobal administration control centre.">
 <title>Admin control centre | NexaHostGlobal</title>
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/admin.css">
-<script src="assets/js/main.js" defer></script><script type="module" src="assets/js/admin-auth.js"></script><script type="module" src="assets/js/admin-tickets.js"></script><script type="module" src="assets/js/admin-customers.js"></script><script src="assets/js/admin.js" defer></script>
+<script src="assets/js/main.js" defer></script><script type="module" src="assets/js/admin-auth.js"></script><script type="module" src="assets/js/admin-tickets.js"></script><script type="module" src="assets/js/admin-customers.js"></script><script type="module" src="assets/js/admin-orders.js"></script><script src="assets/js/admin.js" defer></script>
 </head>
 <body class="admin-auth-pending">
 <div class="topline"></div>
@@ -26,6 +26,7 @@
 <button class="admin-nav" data-view="domains">◎ <span>Domains</span></button>
 <button class="admin-nav" data-view="subscriptions">↻ <span>Subscriptions</span></button>
 <button class="admin-nav" data-view="billing">▤ <span>Payments & invoices</span></button>
+<button class="admin-nav" data-view="orders">▤ <span>Orders</span></button>
 <button class="admin-nav" data-view="tickets">◇ <span>Support tickets</span></button>
 <button class="admin-nav" data-view="reports">▥ <span>Activity reports</span></button>
 </nav><a class="sidebar-back" href="index.html">← Back to website</a></aside>
@@ -50,6 +51,24 @@
 <section class="admin-view" id="view-domains" hidden><div class="admin-view-title"><div><p class="eyebrow">Domain portfolio</p><h2>Domain management</h2></div><button class="admin-button" id="add-domain" type="button">＋ Add domain</button></div><div class="table-wrap"><table id="domains-table"><thead><tr><th>Domain</th><th>Customer</th><th>Expiry</th><th>Status</th><th>Provider</th><th>Action</th></tr></thead><tbody id="domains-body"><tr><td>northstar.example</td><td>Alex Morgan</td><td>12 Feb 2027</td><td><span class="pill active">Active</span></td><td>Not connected</td><td>Preview</td></tr><tr><td>brightpath.example</td><td>Jamie Lee</td><td>04 Jan 2027</td><td><span class="pill pending">Renewal due</span></td><td>Not connected</td><td>Preview</td></tr><tr><td>studio.example</td><td>Taylor Kim</td><td>18 Mar 2027</td><td><span class="pill active">Active</span></td><td>Not connected</td><td>Preview</td></tr></tbody></table></div><p class="admin-hint">Domain registrar, availability, DNS and renewal actions are not connected.</p></section>
 <section class="admin-view" id="view-subscriptions" hidden><div class="admin-view-title"><div><p class="eyebrow">Recurring services</p><h2>Subscription management</h2></div><button class="admin-button" id="add-subscription" type="button">＋ New subscription</button></div><div class="table-wrap"><table id="subscriptions-table"><thead><tr><th>Reference</th><th>Customer</th><th>Plan</th><th>Next renewal</th><th>Status</th><th>Action</th></tr></thead><tbody id="subscriptions-body"><tr><td>SUB-10021</td><td>Alex Morgan</td><td>Business</td><td>01 Jan 2027</td><td><span class="pill active">Active</span></td><td>Preview</td></tr><tr><td>SUB-10022</td><td>Jamie Lee</td><td>Starter</td><td>18 Dec 2026</td><td><span class="pill pending">Pending</span></td><td>Preview</td></tr><tr><td>SUB-10023</td><td>Taylor Kim</td><td>Pro</td><td>—</td><td><span class="pill suspended">Cancelled</span></td><td>Preview</td></tr></tbody></table></div><p class="admin-hint">Subscription records are local examples. Recurring billing, renewals and service changes are not connected.</p></section>
 <section class="admin-view" id="view-billing" hidden><div class="admin-view-title"><div><p class="eyebrow">Finance workspace</p><h2>Payments & invoices</h2></div><button class="admin-button" id="add-invoice" type="button">＋ Create invoice</button></div><div class="admin-stats compact"><article><small>Payments received</small><strong>KSh 284,500</strong><span>Sample total</span></article><article><small>Outstanding</small><strong>KSh 36,200</strong><span>Sample total</span></article><article><small>Failed payments</small><strong>7</strong><span>Sample count</span></article></div><div class="table-wrap"><table id="invoices-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="invoices-body"><tr><td>INV-2041</td><td>Alex Morgan</td><td>KSh 950</td><td>10 Dec 2026</td><td><span class="pill active">Paid</span></td><td>Preview</td></tr><tr><td>INV-2042</td><td>Jamie Lee</td><td>KSh 350</td><td>11 Dec 2026</td><td><span class="pill pending">Pending</span></td><td>Preview</td></tr><tr><td>INV-2043</td><td>Taylor Kim</td><td>KSh 2,000</td><td>12 Dec 2026</td><td><span class="pill suspended">Overdue</span></td><td>Preview</td></tr></tbody></table></div><p class="admin-hint">No real payments are accepted or recorded in this preview. Payment integration must be server-side.</p></section>
+<section class="admin-view" id="view-orders" hidden>
+<div class="admin-view-title"><div><p class="eyebrow">Customer purchases</p><h2>Order management</h2></div><span class="sample-tag" id="orders-live-status">CONNECTING</span></div>
+<p class="admin-hint">Live order records from Firestore. Only verified administrators can view or update orders. No sample orders are shown.</p>
+<div class="table-tools"><input class="admin-search" id="orders-search" placeholder="Search order number, customer UID or tracking" aria-label="Search orders"><select class="admin-search" id="orders-status-filter" aria-label="Filter orders by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+<div class="table-wrap"><table id="orders-table"><thead><tr><th>Order</th><th>Customer UID</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Tracking</th><th>Action</th></tr></thead><tbody id="orders-body"><tr><td colspan="8">Loading orders from Firebase…</td></tr></tbody></table></div>
+<p class="admin-feedback" id="orders-feedback" role="status" aria-live="polite"></p>
+</section>
+<dialog class="plan-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+<form id="order-form" class="plan-form">
+<div class="dialog-heading"><div><p class="eyebrow">Firestore order record</p><h2 id="order-dialog-title">Update order</h2></div><button class="dialog-close" id="close-order-dialog" type="button" aria-label="Close order editor">×</button></div>
+<div class="dialog-grid"><div><small>Order number</small><strong id="order-detail-number">—</strong></div><div><small>Customer UID</small><strong id="order-detail-owner">—</strong></div><div><small>Items</small><strong id="order-detail-items">—</strong></div><div><small>Total</small><strong id="order-detail-total">—</strong></div></div>
+<div class="plan-form-grid" style="margin-top:18px">
+<label>Order status<select id="order-status" required><option value="pending">Pending</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+<label>Tracking reference<input id="order-tracking" maxlength="120" placeholder="Enter carrier tracking reference"></label>
+</div>
+<p class="admin-hint">Saving updates the Firestore order record. This does not arrange delivery or contact a carrier.</p>
+<div class="plan-form-actions"><button class="row-action" id="cancel-order" type="button">Cancel</button><button class="admin-button" id="save-order" type="submit">Save order update</button></div>
+</form></dialog>
 <section class="admin-view" id="view-tickets" hidden>
 <div class="admin-view-title"><div><p class="eyebrow">Customer care</p><h2>Support ticket management</h2></div><span class="sample-tag" id="ticket-live-status">CONNECTING</span></div>
 <p class="admin-hint">Live customer support requests from Firestore. Assign tickets, update priority and status, and reply to customers.</p>
