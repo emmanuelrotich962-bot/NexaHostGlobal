@@ -8,23 +8,39 @@ on:
       - 'firebase.json'
       - '.github/workflows/firebase-security-rules.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   deploy-rules:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
-      - name: Deploy Firestore and Storage rules
+
+      - name: Prepare Google service-account authentication
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL }}
         run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::GitHub secret FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL is missing."
+            exit 1
+          fi
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
-          firebase deploy --only firestore:rules,storage --project nexahostglobal --non-interactive
-          rm -f "$RUNNER_TEMP/firebase-service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
+          echo "GOOGLE_CLOUD_PROJECT=nexahostglobal" >> "$GITHUB_ENV"
+
+      - name: Deploy Firestore rules
+        run: |
+          firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
+
+      - name: Deploy Storage rules
+        run: |
+          firebase deploy --only storage --project nexahostglobal --non-interactive
