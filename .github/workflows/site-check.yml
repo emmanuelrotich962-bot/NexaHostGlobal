@@ -1,4 +1,4 @@
-name: Website quality checks
+name: Website and API quality checks
 
 on:
   pull_request:
@@ -10,11 +10,15 @@ permissions:
   contents: read
 
 jobs:
-  static-site-checks:
+  quality-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -26,3 +30,6 @@ jobs:
           for file in assets/js/*.js; do
             node --check "$file"
           done
+          npm run check
+      - name: Run API tests
+        run: npm test
