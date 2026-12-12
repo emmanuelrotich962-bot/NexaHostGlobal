@@ -1,0 +1,13 @@
+{
+  "name": "nexahostglobal-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NexaHostGlobal API runtime entry point",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "check": "node --check api/server.js"
+  }
+}
