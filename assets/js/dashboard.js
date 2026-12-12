@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const configReady = firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY" &&
@@ -14,8 +14,64 @@ const profileEmail = document.getElementById("profile-email");
 const profilePhone = document.getElementById("profile-phone");
 const profileFeedback = document.getElementById("profile-feedback");
 const saveProfileButton = document.getElementById("save-profile");
+const ticketForm = document.getElementById("support-ticket-form");
+const ticketList = document.getElementById("customer-ticket-list");
+const ticketSubmit = document.getElementById("submit-ticket");
+const ticketFeedback = document.getElementById("ticket-feedback");
 let currentUser = null;
 let db = null;
+
+function ticketMessage(message, error = false) {
+  if (!ticketFeedback) return;
+  ticketFeedback.textContent = message;
+  ticketFeedback.dataset.state = error ? "error" : "success";
+}
+
+function renderTickets(records) {
+  if (!ticketList) return;
+  ticketList.replaceChildren();
+  if (!records.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted-tag";
+    empty.textContent = "You have not submitted any support requests yet.";
+    ticketList.append(empty);
+    return;
+  }
+  records.forEach(record => {
+    const item = document.createElement("article");
+    item.className = "ticket-card";
+    const heading = document.createElement("div");
+    heading.className = "ticket-card-heading";
+    const subject = document.createElement("strong");
+    subject.textContent = record.subject || "Support request";
+    const status = document.createElement("span");
+    status.className = "muted-tag";
+    status.textContent = record.status || "open";
+    heading.append(subject, status);
+    const meta = document.createElement("small");
+    meta.textContent = record.category || "General";
+    const message = document.createElement("p");
+    message.textContent = record.message || "";
+    item.append(heading, meta, message);
+    ticketList.append(item);
+  });
+}
+
+async function loadTickets(user) {
+  if (!ticketList || !db) return;
+  ticketList.textContent = "Loading your requests…";
+  try {
+    const ticketQuery = query(collection(db, "supportTickets"), where("ownerUid", "==", user.uid));
+    const snapshot = await getDocs(ticketQuery);
+    const records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    records.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    renderTickets(records);
+  } catch (error) {
+    ticketList.textContent = error?.code === "permission-denied"
+      ? "Ticket access is waiting for the Firestore security rules deployment."
+      : "Your support requests could not be loaded. Please try again later.";
+  }
+}
 
 function profileMessage(message, error = false) {
   if (!profileFeedback) return;
@@ -39,6 +95,7 @@ if (!configReady) {
     }
     currentUser = user;
     identity.textContent = user.displayName || user.email || "Customer";
+    await loadTickets(user);
     profileName.value = user.displayName || "";
     profileEmail.value = user.email || "";
     signOutButton.disabled = false;
@@ -53,6 +110,37 @@ if (!configReady) {
       }
     } catch (error) {
       profileMessage("Could not load your saved profile. Check that Cloud Firestore is enabled and its security rules are deployed.", true);
+    }
+  });
+
+  ticketForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser || !db) return ticketMessage("Please sign in again before submitting a request.", true);
+    const subject = ticketForm.elements.subject.value.trim();
+    const message = ticketForm.elements.message.value.trim();
+    const category = ticketForm.elements.category.value;
+    if (subject.length < 4 || message.length < 10) return ticketMessage("Enter a subject and a message with at least 10 characters.", true);
+    ticketSubmit.disabled = true;
+    ticketMessage("Submitting your support request…");
+    try {
+      await addDoc(collection(db, "supportTickets"), {
+        ownerUid: currentUser.uid,
+        subject,
+        message,
+        category,
+        createdAt: serverTimestamp(),
+        status: "open"
+      });
+      ticketForm.reset();
+      ticketMessage("Your support request has been submitted.");
+      await loadTickets(currentUser);
+    } catch (error) {
+      const text = error?.code === "permission-denied"
+        ? "Firestore rules are not deployed yet. Your request was not submitted; please try again after deployment."
+        : "We could not submit your request. Check your connection and try again.";
+      ticketMessage(text, true);
+    } finally {
+      ticketSubmit.disabled = false;
     }
   });
 
