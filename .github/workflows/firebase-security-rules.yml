@@ -37,6 +37,23 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
           echo "GOOGLE_CLOUD_PROJECT=nexahostglobal" >> "$GITHUB_ENV"
 
+      - name: Identify deployment service account
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL }}
+        run: |
+          CLIENT_EMAIL=$(printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);if(!j.client_email)process.exit(2);process.stdout.write(j.client_email)}catch(e){process.exit(2)}})")
+          if [ -z "$CLIENT_EMAIL" ]; then
+            echo "::error::The Firebase service-account secret is not valid JSON or has no client_email."
+            exit 1
+          fi
+          {
+            echo "### Firebase deployment identity"
+            echo "GitHub Actions is deploying as: `$CLIENT_EMAIL`"
+            echo "Grant this principal the Google Cloud IAM role **Service Usage Viewer** (`roles/serviceusage.serviceUsageViewer`) on project `nexahostglobal`."
+            echo "If the Firebase Storage API is disabled, an owner or administrator must enable it or grant Service Usage Admin temporarily."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployment service account identified. See the job summary for its email and required IAM role."
+
       - name: Deploy Firestore rules
         run: |
           firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
