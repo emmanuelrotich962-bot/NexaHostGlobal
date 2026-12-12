@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createServer } = require("./server");
+const { createServer, getClientIp } = require("./server");
 
 async function withServer(options, run) {
   const server = createServer(options);
@@ -108,4 +108,18 @@ test("server request timeout settings are bounded", async () => {
     assert.equal(server.headersTimeout, 10_000);
     assert.equal(server.keepAliveTimeout, 5_000);
   });
+});
+
+test("proxy IP lookup trusts Cloudflare's client-IP header, not spoofable X-Forwarded-For", () => {
+  const req = {
+    headers: {
+      "cf-connecting-ip": "203.0.113.25",
+      "x-forwarded-for": "198.51.100.77, 203.0.113.25"
+    },
+    socket: { remoteAddress: "10.0.0.4" }
+  };
+  assert.equal(getClientIp(req, true), "203.0.113.25");
+  assert.equal(getClientIp(req, false), "10.0.0.4");
+  req.headers["cf-connecting-ip"] = "not-an-ip";
+  assert.equal(getClientIp(req, true), "10.0.0.4");
 });

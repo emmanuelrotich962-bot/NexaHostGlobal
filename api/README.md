@@ -15,7 +15,7 @@ Node.js API foundation for the NexaHostGlobal website. It uses Node.js built-in 
 - Exact-origin CORS allowlist. Configure one or more origins using comma-separated `SITE_ORIGINS`; `SITE_ORIGIN` remains supported for compatibility.
 - Fixed-window per-client rate limiting with `429` and `Retry-After`.
 - Expired rate-limit buckets are cleaned up; the bucket count is bounded.
-- Proxy client IP handling is opt-in with `TRUST_PROXY=true`. On Render, the API uses the final address appended to `X-Forwarded-For`.
+- Proxy client IP handling is opt-in with `TRUST_PROXY=true`. On Render, the API uses the validated `CF-Connecting-IP` header and deliberately ignores caller-controllable `X-Forwarded-For`.
 - Bounded Node HTTP request/header/keep-alive timeouts.
 - Graceful shutdown on SIGTERM and SIGINT.
 - Security-oriented response headers and no-store API responses.

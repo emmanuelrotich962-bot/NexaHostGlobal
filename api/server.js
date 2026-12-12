@@ -2,6 +2,7 @@
 
 const http = require("node:http");
 const { randomUUID } = require("node:crypto");
+const { isIP } = require("node:net");
 
 const DEFAULT_SITE_ORIGINS = [
   "https://nexahostglobal-site.onrender.com",
@@ -53,13 +54,12 @@ function createRateLimiter({ limit = 100, windowMs = 60_000, maxBuckets = 5_000 
 }
 
 function getClientIp(req, trustProxy) {
-  // Render's edge proxy appends the connecting client address to X-Forwarded-For.
-  // Only use the header when explicitly running behind the trusted Render proxy.
+  // Cloudflare overwrites CF-Connecting-IP at Render's edge. Do not trust
+  // X-Forwarded-For: callers can supply spoofed values that proxies append.
   if (trustProxy) {
-    const forwarded = req.headers["x-forwarded-for"];
-    if (typeof forwarded === "string" && forwarded.trim()) {
-      const addresses = forwarded.split(",").map((value) => value.trim()).filter(Boolean);
-      if (addresses.length) return addresses[addresses.length - 1];
+    const cloudflareIp = req.headers["cf-connecting-ip"];
+    if (typeof cloudflareIp === "string" && isIP(cloudflareIp.trim())) {
+      return cloudflareIp.trim();
     }
   }
   return req.socket.remoteAddress || "unknown";
