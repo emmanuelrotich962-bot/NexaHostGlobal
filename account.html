@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/account.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/password-toggle.js" defer></script>
   <script type="module" src="assets/js/account.js"></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
           <h2>Welcome back</h2><p class="account-muted">Sign in to manage your customer workspace.</p>
           <form class="account-form" id="login-form">
             <label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="email" required>
-            <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <label for="login-password">Password</label><div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button></div>
             <button class="button account-submit" type="submit">Sign in</button>
             <button class="text-button" type="button" data-show="reset-panel">Forgot password?</button>
             <p class="account-feedback" id="login-feedback" role="status" aria-live="polite"></p>
@@ -46,7 +47,7 @@
           <form class="account-form" id="register-form">
             <label for="register-name">Full name</label><input id="register-name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
             <label for="register-email">Email address</label><input id="register-email" name="email" type="email" autocomplete="email" required>
-            <label for="register-password">Create password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="register-password">Create password</label><div class="password-field"><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button></div>
             <button class="button account-submit" type="submit">Create account</button>
             <p class="account-feedback" id="register-feedback" role="status" aria-live="polite"></p>
           </form>
