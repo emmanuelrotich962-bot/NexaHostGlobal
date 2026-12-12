@@ -1,10 +1,11 @@
 // Firebase web app configuration.
-// Replace the placeholder values with the config shown in Firebase Console:
-// Project settings > General > Your apps > Web app > SDK setup and configuration.
-// These browser config values identify the project; never put service-account keys here.
+// Browser configuration values identify the Firebase project; never put service-account keys here.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
+  apiKey: "AIzaSyD-eaE5wdb1aXLqnMv5iUyi5WFtwabONvw",
   authDomain: "nexahostglobal.firebaseapp.com",
   projectId: "nexahostglobal",
-  appId: "PASTE_FIREBASE_WEB_APP_ID"
+  storageBucket: "nexahostglobal.firebasestorage.app",
+  messagingSenderId: "598459696563",
+  appId: "1:598459696563:web:9e893802653582b65477c6",
+  measurementId: "G-QFTN0BE20V"
 };
