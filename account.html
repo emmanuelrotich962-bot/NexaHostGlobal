@@ -48,10 +48,10 @@
           <p class="account-muted">The secure sign-in service will be connected in a later phase.</p>
           <form class="account-form" id="login-form">
             <label for="login-email">Email address</label>
-            <input id="login-email" name="email" type="email" autocomplete="off" placeholder="name@example.com" required>
+            <input id="login-email" name="email" type="email" autocomplete="off" placeholder="Available after launch" disabled>
             <label for="login-password">Password</label>
-            <input id="login-password" name="password" type="password" autocomplete="new-password" placeholder="Preview field only" required>
-            <button class="button account-submit" type="submit">Preview sign in</button>
+            <input id="login-password" name="password" type="password" autocomplete="off" placeholder="Secure sign-in is not connected" disabled>
+            <button class="button account-submit" type="button" disabled>Sign-in coming after launch</button>
             <button class="text-button" type="button" data-show="reset-panel">Forgot password?</button>
             <p class="account-feedback" id="login-feedback" role="status" aria-live="polite"></p>
           </form>
@@ -62,12 +62,12 @@
           <p class="account-muted">Registration will be activated after secure authentication is configured.</p>
           <form class="account-form" id="register-form">
             <label for="register-name">Full name</label>
-            <input id="register-name" name="name" autocomplete="off" placeholder="Your name" required>
+            <input id="register-name" name="name" autocomplete="off" placeholder="Available after launch" disabled>
             <label for="register-email">Email address</label>
-            <input id="register-email" name="email" type="email" autocomplete="off" placeholder="name@example.com" required>
+            <input id="register-email" name="email" type="email" autocomplete="off" placeholder="Available after launch" disabled>
             <label for="register-password">Create password</label>
-            <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Preview field only" minlength="8" required>
-            <button class="button account-submit" type="submit">Preview registration</button>
+            <input id="register-password" name="password" type="password" autocomplete="off" placeholder="Secure registration is not connected" disabled>
+            <button class="button account-submit" type="button" disabled>Registration coming after launch</button>
             <p class="account-feedback" id="register-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
@@ -77,8 +77,8 @@
           <p class="account-muted">Password recovery will send a secure email link once the email and authentication services are connected.</p>
           <form class="account-form" id="reset-form">
             <label for="reset-email">Account email address</label>
-            <input id="reset-email" name="email" type="email" autocomplete="off" placeholder="name@example.com" required>
-            <button class="button account-submit" type="submit">Preview password recovery</button>
+            <input id="reset-email" name="email" type="email" autocomplete="off" placeholder="Password recovery coming after launch" disabled>
+            <button class="button account-submit" type="button" disabled>Password recovery coming after launch</button>
             <button class="text-button" type="button" data-show="login-panel">Back to sign in</button>
             <p class="account-feedback" id="reset-feedback" role="status" aria-live="polite"></p>
           </form>
