@@ -3,16 +3,22 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { firebaseConfig } from "./firebase-config.js";
 
 const link = document.getElementById("admin-private-link");
-if (link && firebaseConfig.apiKey && firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY") {
+const homeButton = document.getElementById("admin-home-button");
+if ((link || homeButton) && firebaseConfig.apiKey && firebaseConfig.apiKey !== "PASTE_FIREBASE_WEB_API_KEY") {
   const app = initializeApp(firebaseConfig);
   onAuthStateChanged(getAuth(app), async user => {
-    link.hidden = true;
+    if (link) link.hidden = true;
+    if (homeButton) homeButton.hidden = true;
     if (!user) return;
     try {
       const token = await user.getIdTokenResult(true);
-      if (token.claims.admin === true) link.hidden = false;
+      if (token.claims.admin === true) {
+        if (link) link.hidden = false;
+        if (homeButton) homeButton.hidden = false;
+      }
     } catch {
-      link.hidden = true;
+      if (link) link.hidden = true;
+      if (homeButton) homeButton.hidden = true;
     }
   });
 }
