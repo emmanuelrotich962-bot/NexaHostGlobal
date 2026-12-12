@@ -101,7 +101,7 @@ if (!configReady) {
     identity.textContent = user.displayName || user.email || "Customer";
     if (sidebarName) sidebarName.textContent = user.displayName || "Customer account";
     if (sidebarEmail) sidebarEmail.textContent = user.email || "Signed in";
-    if (avatar) avatar.textContent = (user.displayName || user.email || "NG").trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+    if (avatar) avatar.textContent = (user.displayName || user.email || "NG").trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
     await loadTickets(user);
     profileName.value = user.displayName || "";
     profileEmail.value = user.email || "";
@@ -177,7 +177,7 @@ if (!configReady) {
       await updateProfile(currentUser, { displayName });
       identity.textContent = displayName;
       if (sidebarName) sidebarName.textContent = displayName;
-      if (avatar) avatar.textContent = displayName.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+      if (avatar) avatar.textContent = displayName.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
       profileMessage("Your profile has been saved.");
     } catch (error) {
       const message = error?.code === "permission-denied"
