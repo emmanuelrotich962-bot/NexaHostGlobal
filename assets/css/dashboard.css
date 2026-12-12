@@ -3,3 +3,13 @@
 .dashboard-account .button{white-space:nowrap}
 .dashboard-warning{margin-bottom:22px}
 @media(max-width:620px){.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-account{width:100%;justify-content:space-between;flex-wrap:wrap}}
+
+.profile-form{display:grid;gap:10px;max-width:620px;margin-top:20px}
+.profile-form label{font-size:.88rem;font-weight:700;color:#dce8ef}
+.profile-form input{width:100%;min-width:0;padding:12px;border:1px solid #426176;border-radius:8px;background:#081725;color:#fff;font:inherit}
+.profile-form input:focus{outline:2px solid var(--accent);outline-offset:2px}
+.profile-form input[readonly]{opacity:.75}
+.profile-form small{color:var(--muted);font-size:.78rem}
+.profile-form button{justify-self:start;margin-top:8px}
+#profile-feedback{min-height:1.2em;color:#ffe29a;font-size:.86rem}
+#profile-feedback[data-state="error"]{color:#ffaaa5}
