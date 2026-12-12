@@ -3,102 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071522">
-  <meta name="description" content="Customer account portal preview for NexaHostGlobal.">
+  <meta name="theme-color" content="#10264a">
+  <meta name="description" content="Sign in or create your NexaHostGlobal customer account.">
   <title>Customer account | NexaHostGlobal</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/account.css">
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/account.js" defer></script>
+  <script type="module" src="assets/js/account.js"></script>
 </head>
 <body>
   <div class="topline"></div>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html">NexaHost<span>Global</span></a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="domains.html">Domains</a><a href="hosting.html">Web hosting</a><a href="plans.html">Plans</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="help.html">Help Centre</a><a href="account.html" aria-current="page">Customer account</a>
-      </nav>
-      <a class="button button-small nav-action" href="index.html">Home</a>
-    </div>
-  </header>
-
+  <header class="site-header"><div class="container nav">
+    <a class="brand" href="index.html">NexaHost<span>Global</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="domains.html">Domains</a><a href="hosting.html">Web hosting</a><a href="plans.html">Plans</a><a href="contact.html">Contact</a><a href="help.html">Help Centre</a><a href="account.html" aria-current="page">Customer account</a>
+    </nav><a class="button button-small nav-action" href="index.html">Home</a>
+  </div></header>
   <main class="container account-page">
-    <section class="page-hero account-intro">
-      <p class="eyebrow">Customer workspace</p>
-      <h1>Your services, <span>in one place.</span></h1>
-      <p>We are designing a secure customer area for managing domains, hosting subscriptions, invoices and support requests.</p>
-      <span class="status-label">Account portal preview</span><p><a class="button button-small" href="dashboard.html">Open dashboard preview</a></p>
-    </section>
-
-    <div class="account-preview-notice" role="note">
-      <strong>Preview only:</strong> Account services are not connected yet. Do not enter a real password or personal information here. Nothing on this page creates an account or sends a password-reset email.
-    </div>
-
-    <section class="account-layout" aria-label="Account portal preview">
+    <section class="page-hero account-intro"><p class="eyebrow">Customer workspace</p><h1>Your services, <span>in one place.</span></h1><p>Create an account or sign in to access your NexaHostGlobal customer workspace.</p></section>
+    <div class="account-preview-notice" role="note"><strong>Account setup:</strong> Registration, sign-in and password recovery use Firebase Authentication. Before use, the Firebase Web App configuration and Email/Password provider must be set up.</div>
+    <section class="account-layout" aria-label="Customer account">
       <div class="account-card">
         <div class="account-tabs" role="tablist" aria-label="Account options">
           <button class="account-tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-panel="login-panel">Sign in</button>
           <button class="account-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" data-panel="register-panel">Create account</button>
         </div>
-
         <section class="account-panel" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
-          <h2>Welcome back</h2>
-          <p class="account-muted">The secure sign-in service will be connected in a later phase.</p>
+          <h2>Welcome back</h2><p class="account-muted">Sign in to manage your customer workspace.</p>
           <form class="account-form" id="login-form">
-            <label for="login-email">Email address</label>
-            <input id="login-email" name="email" type="email" autocomplete="off" placeholder="Available after launch" disabled>
-            <label for="login-password">Password</label>
-            <input id="login-password" name="password" type="password" autocomplete="off" placeholder="Secure sign-in is not connected" disabled>
-            <button class="button account-submit" type="button" disabled>Sign-in coming after launch</button>
+            <label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="email" required>
+            <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button account-submit" type="submit">Sign in</button>
             <button class="text-button" type="button" data-show="reset-panel">Forgot password?</button>
             <p class="account-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+            <p id="signed-in-state" class="account-feedback" hidden></p>
+            <a class="text-button" href="dashboard.html">Open customer dashboard</a>
           </form>
         </section>
-
         <section class="account-panel" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
-          <h2>Create your account</h2>
-          <p class="account-muted">Registration will be activated after secure authentication is configured.</p>
+          <h2>Create your account</h2><p class="account-muted">Use an email address you can access.</p>
           <form class="account-form" id="register-form">
-            <label for="register-name">Full name</label>
-            <input id="register-name" name="name" autocomplete="off" placeholder="Available after launch" disabled>
-            <label for="register-email">Email address</label>
-            <input id="register-email" name="email" type="email" autocomplete="off" placeholder="Available after launch" disabled>
-            <label for="register-password">Create password</label>
-            <input id="register-password" name="password" type="password" autocomplete="off" placeholder="Secure registration is not connected" disabled>
-            <button class="button account-submit" type="button" disabled>Registration coming after launch</button>
+            <label for="register-name">Full name</label><input id="register-name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+            <label for="register-email">Email address</label><input id="register-email" name="email" type="email" autocomplete="email" required>
+            <label for="register-password">Create password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="button account-submit" type="submit">Create account</button>
             <p class="account-feedback" id="register-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
-
         <section class="account-panel" id="reset-panel" role="tabpanel" aria-labelledby="reset-heading" hidden>
-          <h2 id="reset-heading">Reset your password</h2>
-          <p class="account-muted">Password recovery will send a secure email link once the email and authentication services are connected.</p>
+          <h2 id="reset-heading">Reset your password</h2><p class="account-muted">Enter your account email. Firebase will send a secure reset link if an account is registered.</p>
           <form class="account-form" id="reset-form">
-            <label for="reset-email">Account email address</label>
-            <input id="reset-email" name="email" type="email" autocomplete="off" placeholder="Password recovery coming after launch" disabled>
-            <button class="button account-submit" type="button" disabled>Password recovery coming after launch</button>
+            <label for="reset-email">Account email address</label><input id="reset-email" name="email" type="email" autocomplete="email" required>
+            <button class="button account-submit" type="submit">Send reset link</button>
             <button class="text-button" type="button" data-show="login-panel">Back to sign in</button>
             <p class="account-feedback" id="reset-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
       </div>
-
-      <aside class="account-side">
-        <p class="eyebrow">Planned customer dashboard</p>
-        <h2>Everything you need to manage your online presence.</h2>
-        <div class="dashboard-preview">
-          <div class="dashboard-preview-head"><span>ACCOUNT OVERVIEW</span><span class="preview-chip">DESIGN PREVIEW</span></div>
-          <div class="preview-welcome"><span class="preview-avatar">NG</span><div><strong>Customer dashboard</strong><small>Account summary will appear here</small></div></div>
-          <div class="preview-stats"><div><strong>—</strong><small>Domains</small></div><div><strong>—</strong><small>Hosting plans</small></div><div><strong>—</strong><small>Invoices</small></div></div>
+      <aside class="account-side"><p class="eyebrow">Customer dashboard</p><h2>Manage your online presence in one place.</h2>
+        <div class="dashboard-preview"><div class="dashboard-preview-head"><span>ACCOUNT OVERVIEW</span><span class="preview-chip">CUSTOMER AREA</span></div>
+          <div class="preview-welcome"><span class="preview-avatar">NG</span><div><strong>Customer dashboard</strong><small>Sign in to access your account</small></div></div>
+          <div class="preview-stats"><div><strong>—</strong><small>Domains</small></div><div><strong>—</strong><small>Hosting</small></div><div><strong>—</strong><small>Invoices</small></div></div>
           <div class="preview-links"><span>◈ &nbsp; My domains</span><span>▣ &nbsp; Hosting services</span><span>▤ &nbsp; Billing & invoices</span><span>◇ &nbsp; Support tickets</span><span>⚙ &nbsp; Account settings</span></div>
-        </div>
-        <p class="account-muted">These dashboard items are design previews, not active customer services.</p>
+        </div><p class="account-muted">Domain, hosting and billing integrations will be added after their provider connections are completed.</p>
       </aside>
     </section>
   </main>
-
   <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">NexaHost<span>Global</span></a><p>© <span data-year></span> NexaHostGlobal.</p><div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="help.html">Help</a></div></div></footer>
-</body>
-</html>
+</body></html>
