@@ -33,3 +33,11 @@
   .nav-links{display:flex;position:static}
   .nav-action{display:inline-flex}
 }
+
+
+/* Accessible show/hide password controls */
+.password-field{position:relative;display:flex;align-items:center;width:100%}
+.password-field input{width:100%;padding-right:3.25rem!important}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:40px;min-height:40px;padding:4px;border:0;border-radius:8px;background:transparent;color:var(--accent);font-size:1.15rem;cursor:pointer}
+.password-toggle:hover{background:#ffd44719}
+.password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
