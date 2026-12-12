@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#071522"><meta name="description" content="NexaHostGlobal administration control centre preview.">
 <title>Admin control centre | NexaHostGlobal</title>
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/admin.css">
-<script src="assets/js/main.js" defer></script><script src="assets/js/admin.js" defer></script>
+<script src="assets/js/main.js" defer></script><script type="module" src="assets/js/admin-auth.js"></script><script src="assets/js/admin.js" defer></script>
 </head>
-<body>
+<body class="admin-auth-pending">
 <div class="topline"></div>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html">NexaHost<span>Global</span></a>
@@ -15,9 +15,9 @@
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="index.html">Website</a><a href="dashboard.html">Customer dashboard</a><a href="contact.html">Contact</a><a href="help.html">Help Centre</a></nav>
 <a class="button button-small nav-action" href="index.html">View website</a>
 </div></header>
-<main class="container admin-page">
+<main class="container admin-page" id="admin-app">
 <section class="admin-heading"><div><p class="eyebrow">NexaHostGlobal operations</p><h1>Admin <span>control centre</span></h1><p>One workspace for customers, hosting, domains, billing and support.</p></div><span class="status-label">Frontend preview</span></section>
-<div class="admin-warning" role="note"><strong>Preview environment:</strong> This dashboard uses sample data in this browser only. It is not protected by administrator authentication and does not access real customers, payments, domains or hosting services. Do not enter real customer information or financial details.</div>
+<div class="admin-warning" id="admin-access-status" role="status" aria-live="polite">Checking administrator access…</div><div class="admin-warning" role="note"><strong>Preview environment:</strong> This dashboard uses sample data in this browser only. It is not protected by administrator authentication and does not access real customers, payments, domains or hosting services. Do not enter real customer information or financial details.</div>
 <div class="admin-layout">
 <aside class="admin-sidebar"><div class="admin-sidebar-title">ADMIN MENU</div><nav id="admin-menu" aria-label="Admin sections">
 <button class="admin-nav active" data-view="overview" aria-current="page">▦ <span>Overview</span></button>
