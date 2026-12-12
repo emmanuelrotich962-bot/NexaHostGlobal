@@ -48,12 +48,12 @@ jobs:
           fi
           {
             echo "### Firebase deployment identity"
-            echo "GitHub Actions is deploying as: `$CLIENT_EMAIL`"
-            echo "Grant this principal the Google Cloud IAM role **Service Usage Viewer** (`roles/serviceusage.serviceUsageViewer`) on project `nexahostglobal`."
-            echo "If the Firebase Storage API is disabled, an owner or administrator must enable it or grant Service Usage Admin temporarily."
+            printf 'GitHub Actions is deploying as: %s\n' "$CLIENT_EMAIL"
+            echo 'Required Google Cloud IAM role: Service Usage Viewer (roles/serviceusage.serviceUsageViewer) on project nexahostglobal.'
+            echo 'A project owner or administrator must enable the Firestore and Firebase Storage APIs if they are disabled.'
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "Deployment service account identified. See the job summary for its email and required IAM role."
-
+          echo "Deployment identity recorded in the job summary."
+          
       - name: Deploy Firestore rules
         run: |
           firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
