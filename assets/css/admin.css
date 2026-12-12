@@ -5,3 +5,5 @@
 #domain-form .plan-form-grid select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#081a28;color:var(--text);font:inherit}
 
 #subscription-form .plan-form-grid select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#081a28;color:var(--text);font:inherit}
+
+#invoice-form .plan-form-grid select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#081a28;color:var(--text);font:inherit}
