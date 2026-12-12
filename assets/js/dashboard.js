@@ -161,7 +161,7 @@ if (!configReady) {
     try {
       const profileRef = doc(db, "users", currentUser.uid);
       const snapshot = await getDoc(profileRef);
-      const data = { displayName, phone, updatedAt: serverTimestamp() };
+      const data = { displayName, email: currentUser.email || "", phone, updatedAt: serverTimestamp() };
       if (snapshot.exists()) {
         await updateDoc(profileRef, data);
       } else {
