@@ -1,8 +1,8 @@
 {
-  "name": "nexahostglobal-platform",
+  "name": "metahostglobal-platform",
   "version": "1.1.0",
   "private": true,
-  "description": "NexaHostGlobal API runtime entry point",
+  "description": "METAHOSTGLOBAL API runtime entry point",
   "engines": {
     "node": ">=20"
   },
