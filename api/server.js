@@ -14,8 +14,10 @@ const ALLOWED_ORIGINS = new Set([
 const rateBuckets = new Map();
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 100;
+const MAX_RATE_BUCKETS = 5_000;
 
 function sendJson(res, status, payload) {
+  if (res.headersSent) return;
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
@@ -34,19 +36,35 @@ function applyCors(req, res) {
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Access-Control-Max-Age", "600");
   }
 }
 
 function isRateLimited(ip) {
   const now = Date.now();
   const current = rateBuckets.get(ip);
+
   if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
+    if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+      const oldestKey = rateBuckets.keys().next().value;
+      if (oldestKey !== undefined) rateBuckets.delete(oldestKey);
+    }
     rateBuckets.set(ip, { startedAt: now, count: 1 });
     return false;
   }
+
   current.count += 1;
   return current.count > RATE_LIMIT;
 }
+
+// Remove expired entries so the in-memory limiter cannot grow without bound.
+const cleanup = setInterval(() => {
+  const now = Date.now();
+  for (const [ip, bucket] of rateBuckets) {
+    if (now - bucket.startedAt >= RATE_WINDOW_MS) rateBuckets.delete(ip);
+  }
+}, RATE_WINDOW_MS);
+cleanup.unref();
 
 const server = http.createServer((req, res) => {
   const requestId = randomUUID();
@@ -67,7 +85,16 @@ const server = http.createServer((req, res) => {
     });
   }
 
-  const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  let url;
+  try {
+    url = new URL(req.url, "http://localhost");
+  } catch {
+    return sendJson(res, 400, {
+      error: "bad_request",
+      message: "The request URL is invalid.",
+      requestId
+    });
+  }
 
   if (req.method === "GET" && url.pathname === "/health") {
     return sendJson(res, 200, {
@@ -100,6 +127,12 @@ const server = http.createServer((req, res) => {
     requestId
   });
 });
+
+// Bound slow or incomplete HTTP requests while keeping normal connections reusable.
+server.requestTimeout = 15_000;
+server.headersTimeout = 10_000;
+server.keepAliveTimeout = 5_000;
+server.maxRequestsPerSocket = 1_000;
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`NexaHostGlobal API listening on port ${PORT}`);
