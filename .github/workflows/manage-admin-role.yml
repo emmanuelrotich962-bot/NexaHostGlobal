@@ -1,0 +1,52 @@
+name: Manage NexaHostGlobal administrator role
+on:
+  workflow_dispatch:
+    inputs:
+      admin_email:
+        description: Exact email of the already-registered Firebase account
+        required: true
+        type: string
+      action:
+        description: Grant or revoke administrator access
+        required: true
+        type: choice
+        options:
+          - grant
+          - revoke
+      confirmation:
+        description: Type CONFIRM_ADMIN_ROLE_CHANGE
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  update-admin-role:
+    if: ${{ github.ref == 'refs/heads/staging' && inputs.confirmation == 'CONFIRM_ADMIN_ROLE_CHANGE' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply administrator custom claim
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL }}
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+          ROLE_ACTION: ${{ inputs.action }}
+        run: |
+          npm install --no-save firebase-admin
+          node <<'NODE'
+          const admin = require('firebase-admin');
+          const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+          admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+          (async () => {
+            const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
+            if (!email || !email.includes('@')) throw new Error('A valid registered email is required.');
+            const user = await admin.auth().getUserByEmail(email);
+            const claims = { ...(user.customClaims || {}) };
+            if (process.env.ROLE_ACTION === 'grant') claims.admin = true;
+            else delete claims.admin;
+            await admin.auth().setCustomUserClaims(user.uid, claims);
+            console.log('Administrator role ' + (process.env.ROLE_ACTION === 'grant' ? 'granted to ' : 'revoked from ') + email);
+          })().then(() => process.exit(0)).catch(error => { console.error(error.message); process.exit(1); });
+          NODE
