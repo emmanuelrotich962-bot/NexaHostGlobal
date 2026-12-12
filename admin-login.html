@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/admin.css">
 <link rel="stylesheet" href="assets/css/admin-login.css">
+<script src="assets/js/password-toggle.js" defer></script>
 <script type="module" src="assets/js/admin-login.js"></script>
 </head><body><div class="topline"></div>
 <header class="site-header"><div class="container nav">
@@ -22,7 +23,7 @@
 <label for="admin-email">Administrator email</label>
 <input id="admin-email" name="email" type="email" autocomplete="username" required>
 <label for="admin-password">Password</label>
-<input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+<div class="password-field"><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="admin-password" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button></div>
 <button class="admin-button" id="admin-login-submit" type="submit">Sign in to admin</button>
 <p id="admin-login-feedback" class="admin-feedback" role="status" aria-live="polite"></p>
 </form>
