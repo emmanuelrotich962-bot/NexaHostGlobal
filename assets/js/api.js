@@ -6,7 +6,7 @@
   const status = document.getElementById("api-status");
   if (!status) return;
 
-  const API_HEALTH_URL = "https://nexahostglobal-api.onrender.com/health";
+  const API_HEALTH_URL = "https://nexahostglobal-staging-api.onrender.com/health";
   const REQUEST_TIMEOUT_MS = 5000;
   let checking = false;
 
