@@ -24,6 +24,7 @@
 <button class="dashboard-nav active" type="button" data-section="overview" aria-current="page">⌂ <span>Overview</span></button>
 <button class="dashboard-nav" type="button" data-section="domains">◎ <span>My domains</span></button>
 <button class="dashboard-nav" type="button" data-section="hosting">▣ <span>Hosting services</span></button>
+<button class="dashboard-nav" type="button" data-section="orders">▤ <span>My orders</span></button>
 <button class="dashboard-nav" type="button" data-section="billing">▤ <span>Billing & invoices</span></button>
 <button class="dashboard-nav" type="button" data-section="support">◇ <span>Support tickets</span></button>
 <button class="dashboard-nav" type="button" data-section="settings">⚙ <span>Account settings</span></button>
@@ -35,6 +36,7 @@
 </section>
 <section class="dashboard-section" id="section-domains" hidden><p class="eyebrow">Domain services</p><h2>My domains</h2><p class="section-description">Registered domains and DNS tools will appear here after a domain registrar integration is completed.</p><div class="empty-state"><strong>No domain records to display</strong><p>This preview is not connected to a registrar.</p><a class="button" href="domains.html">Explore domains</a></div></section>
 <section class="dashboard-section" id="section-hosting" hidden><p class="eyebrow">Hosting services</p><h2>My hosting</h2><p class="section-description">Hosting packages, service status, renewal dates and control-panel access will appear here after server provisioning is integrated.</p><div class="empty-state"><strong>No hosting services to display</strong><p>No hosting account has been created by this preview.</p><a class="button" href="plans.html">View plans</a></div></section>
+<section class="dashboard-section" id="section-orders" hidden><p class="eyebrow">Order centre</p><h2>My orders</h2><p class="section-description">View order records and their latest fulfilment status. Orders will appear after an authorized order has been created.</p><div id="customer-orders-list" class="ticket-list" aria-live="polite"><p class="muted-tag">Sign in to load your orders.</p></div></section>
 <section class="dashboard-section" id="section-billing" hidden><p class="eyebrow">Payments and invoices</p><h2>Billing & invoices</h2><p class="section-description">Invoices, payment history and subscription renewals will be shown after secure billing integration.</p><div class="empty-state"><strong>No invoices to display</strong><p>Payment processing is not connected.</p></div></section>
 <section class="dashboard-section" id="section-support" hidden><p class="eyebrow">Help centre</p><h2>Support tickets</h2><p class="section-description">Send a request to the NexaHostGlobal support team and review the tickets linked to your account.</p><form class="dashboard-panel ticket-form" id="support-ticket-form"><label for="ticket-category">Category</label><select id="ticket-category" name="category" required><option value="General">General question</option><option value="Domains">Domains</option><option value="Hosting">Web hosting</option><option value="Account">Account access</option><option value="Billing">Billing question</option></select><label for="ticket-subject">Subject</label><input id="ticket-subject" name="subject" type="text" minlength="4" maxlength="120" required placeholder="Briefly describe the issue"><label for="ticket-message">Message</label><textarea id="ticket-message" name="message" rows="5" minlength="10" maxlength="4000" required placeholder="Explain how we can help"></textarea><button class="button" id="submit-ticket" type="submit">Submit support request</button><p id="ticket-feedback" role="status" aria-live="polite"></p><small>Support requests are stored privately under your signed-in account. Ticket submission becomes available after Firestore security rules are deployed.</small></form><div class="ticket-list-wrap"><h3>Your requests</h3><div id="customer-ticket-list" class="ticket-list" aria-live="polite"><p class="muted-tag">Loading your requests…</p></div></div></section>
 <section class="dashboard-section" id="section-settings" hidden><p class="eyebrow">Personal details</p><h2>Account settings</h2><p class="section-description">Profile, contact information, saved addresses and security settings will be managed here after authentication is connected.</p><form class="dashboard-panel profile-form" id="profile-form">
@@ -48,7 +50,25 @@
 <label for="profile-country">Country</label><input id="profile-country" name="country" type="text" autocomplete="country-name" maxlength="80" placeholder="Kenya">
 <button class="button" id="save-profile" type="submit">Save profile and delivery details</button>
 <p id="profile-feedback" role="status" aria-live="polite"></p>
-</form></section>
+</form>
+<div class="ticket-list-wrap"><h3>Saved delivery addresses</h3><p class="section-description">Add addresses to reuse when ordering. Only your signed-in account can access these records.</p>
+<form class="dashboard-panel profile-form" id="saved-address-form">
+<label for="saved-address-name">Recipient name</label><input id="saved-address-name" name="fullName" maxlength="80" required>
+<label for="saved-address-phone">Phone number</label><input id="saved-address-phone" name="phone" type="tel" maxlength="30" required>
+<label for="saved-address-line">Street / delivery address</label><input id="saved-address-line" name="address" maxlength="180" required>
+<label for="saved-address-town">Town / city</label><input id="saved-address-town" name="town" maxlength="80" required>
+<label for="saved-address-county">County / region</label><input id="saved-address-county" name="county" maxlength="80">
+<label for="saved-address-country">Country</label><input id="saved-address-country" name="country" maxlength="80" value="Kenya" required>
+<label><input id="saved-address-default" type="checkbox" name="isDefault"> Set as my default address</label>
+<button class="button" id="save-address" type="submit">Save delivery address</button><p id="address-feedback" role="status" aria-live="polite"></p>
+</form><div id="saved-address-list" class="ticket-list" aria-live="polite"><p class="muted-tag">Loading saved addresses…</p></div></div>
+<div class="ticket-list-wrap"><h3>Change password</h3><form class="dashboard-panel profile-form" id="change-password-form">
+<label for="current-password">Current password</label><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+<label for="new-password">New password</label><input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirm-new-password">Confirm new password</label><input id="confirm-new-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+<button class="button" id="change-password-button" type="submit">Update password</button><p id="password-feedback" role="status" aria-live="polite"></p>
+</form></div>
+</section>
 </div></div>
 </main>
 <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">NexaHost<span>Global</span></a><p>© <span data-year></span> NexaHostGlobal.</p><div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="help.html">Help</a></div></div></footer>
