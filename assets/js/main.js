@@ -1,0 +1,8 @@
+document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+const menuButton=document.getElementById("menu-toggle");
+const navLinks=document.getElementById("nav-links");
+if(menuButton&&navLinks){menuButton.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));});navLinks.addEventListener("click",event=>{if(event.target.closest("a")){navLinks.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}});}
+const domainForm=document.getElementById("domain-search");
+if(domainForm){domainForm.addEventListener("submit",event=>{event.preventDefault();const field=document.getElementById("domain");const feedback=document.getElementById("search-feedback");const value=field.value.trim();if(!value){feedback.textContent="Enter a domain name to continue.";return;}if(value.length>253||!/^[a-zA-Z0-9.-]+$/.test(value)||value.startsWith(".")||value.endsWith(".")||value.includes("..")){feedback.textContent="Please enter a valid domain-style name using letters, numbers, dots or hyphens.";return;}feedback.textContent='Your search for "'+value+'" is ready for a live availability provider. Live checks are not connected yet.';});}
+const contactForm=document.getElementById("contact-form");
+if(contactForm){contactForm.addEventListener("submit",event=>{event.preventDefault();const status=document.getElementById("contact-status");status.textContent="Thanks. The contact form design is ready; message delivery will be enabled when the backend is connected.";contactForm.reset();});}
