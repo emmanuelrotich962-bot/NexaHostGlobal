@@ -6,7 +6,6 @@ import { firebaseConfig } from "./firebase-config.js";
 const body = document.getElementById("customers-body");
 const badge = document.getElementById("customer-live-status");
 const addButton = document.getElementById("add-customer");
-const exportButton = document.getElementById("export-customers");
 const feedback = document.getElementById("admin-feedback");
 const detailDialog = document.getElementById("customer-dialog");
 let records = [];
@@ -94,23 +93,7 @@ if (addButton) {
   addButton.textContent = "Customer registration is self-service";
   addButton.title = "Customer accounts are created through the secure registration page.";
 }
-if (exportButton) {
-  exportButton.addEventListener("click", () => {
-    if (!records.length) {
-      if (feedback) feedback.textContent = "There are no live customer profile records to export.";
-      return;
-    }
-    const rows = [["Name", "Email", "Firebase UID"], ...records.map(r => [r.displayName || "", r.email || "", r.uid])];
-    const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(",")).join("\r\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "nexahostglobal-customers.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-    if (feedback) feedback.textContent = "Live customer profile CSV exported.";
-  });
-}
+
 if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "PASTE_FIREBASE_WEB_API_KEY") {
   setStatus("FIREBASE NOT CONFIGURED", true);
 } else {
