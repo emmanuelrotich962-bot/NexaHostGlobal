@@ -17,6 +17,33 @@ service cloud.firestore {
           'displayName', 'email', 'phone', 'address', 'town', 'county', 'country', 'photoURL', 'updatedAt'
         ]);
       allow delete: if false;
+
+      match /addresses/{addressId} {
+        allow read: if owner(uid) || admin();
+        allow create: if owner(uid)
+          && request.resource.data.keys().hasOnly([
+            'fullName', 'phone', 'address', 'town', 'county', 'country',
+            'isDefault', 'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.fullName is string
+          && request.resource.data.phone is string
+          && request.resource.data.address is string
+          && request.resource.data.town is string
+          && request.resource.data.country is string;
+        allow update: if owner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'fullName', 'phone', 'address', 'town', 'county', 'country',
+            'isDefault', 'updatedAt'
+          ]);
+        allow delete: if owner(uid);
+      }
+    }
+
+    // Customers can read only their own order and tracking records.
+    // Only trusted admin/backend workflows may create or change an order.
+    match /orders/{orderId} {
+      allow read: if admin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create, update, delete: if admin();
     }
 
     // Public catalogue: only published plans can be read by visitors.
