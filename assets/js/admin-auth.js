@@ -1,4 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -19,7 +19,8 @@ function deny(message) {
 if (!configReady) {
   deny("Administrator sign-in is unavailable until Firebase Web App configuration is complete.");
 } else {
-  const auth = getAuth(initializeApp(firebaseConfig));
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
   onAuthStateChanged(auth, async user => {
     if (!user) {
       window.location.replace("admin-login.html");
