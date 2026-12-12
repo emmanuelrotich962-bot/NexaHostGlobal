@@ -1,5 +1,5 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut, updateProfile, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -26,6 +26,12 @@ const ticketForm = document.getElementById("support-ticket-form");
 const ticketList = document.getElementById("customer-ticket-list");
 const ticketSubmit = document.getElementById("submit-ticket");
 const ticketFeedback = document.getElementById("ticket-feedback");
+const ordersList = document.getElementById("customer-orders-list");
+const addressForm = document.getElementById("saved-address-form");
+const addressList = document.getElementById("saved-address-list");
+const addressFeedback = document.getElementById("address-feedback");
+const passwordForm = document.getElementById("change-password-form");
+const passwordFeedback = document.getElementById("password-feedback");
 let currentUser = null;
 let db = null;
 
@@ -81,6 +87,113 @@ async function loadTickets(user) {
   }
 }
 
+function simpleFeedback(node, message, error = false) {
+  if (!node) return;
+  node.textContent = message;
+  node.dataset.state = error ? "error" : "success";
+}
+
+function renderOrders(records) {
+  if (!ordersList) return;
+  ordersList.replaceChildren();
+  if (!records.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted-tag";
+    empty.textContent = "No orders are linked to your account yet.";
+    ordersList.append(empty);
+    return;
+  }
+  records.forEach(order => {
+    const card = document.createElement("article");
+    card.className = "ticket-card";
+    const heading = document.createElement("div");
+    heading.className = "ticket-card-heading";
+    const title = document.createElement("strong");
+    title.textContent = order.orderNumber ? "Order " + order.orderNumber : "Order";
+    const state = document.createElement("span");
+    state.className = "muted-tag";
+    const allowed = ["pending", "processing", "shipped", "completed", "cancelled"];
+    state.textContent = allowed.includes(order.status) ? order.status : "status unavailable";
+    heading.append(title, state);
+    const summary = document.createElement("p");
+    summary.textContent = order.itemsSummary || "Order details are being prepared.";
+    const tracking = document.createElement("small");
+    tracking.textContent = order.trackingReference ? "Tracking reference: " + order.trackingReference : "Tracking reference not yet available.";
+    const total = document.createElement("small");
+    total.textContent = Number.isFinite(order.totalAmount) ? "Total: " + (order.currency || "") + " " + order.totalAmount.toFixed(2) : "Order total not available.";
+    card.append(heading, summary, total, tracking);
+    ordersList.append(card);
+  });
+}
+
+async function loadOrders(user) {
+  if (!ordersList || !db) return;
+  ordersList.textContent = "Loading your orders…";
+  try {
+    const snapshot = await getDocs(query(collection(db, "orders"), where("ownerUid", "==", user.uid)));
+    const records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    records.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    renderOrders(records);
+  } catch (error) {
+    ordersList.textContent = error?.code === "permission-denied"
+      ? "Order access is waiting for the Firestore security rules deployment."
+      : "Your orders could not be loaded. Please try again later.";
+  }
+}
+
+function renderSavedAddresses(records) {
+  if (!addressList) return;
+  addressList.replaceChildren();
+  if (!records.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted-tag";
+    empty.textContent = "You have not saved a delivery address yet.";
+    addressList.append(empty);
+    return;
+  }
+  records.forEach(record => {
+    const card = document.createElement("article");
+    card.className = "ticket-card";
+    const name = document.createElement("strong");
+    name.textContent = record.fullName + (record.isDefault ? " — Default" : "");
+    const details = document.createElement("p");
+    details.textContent = [record.phone, record.address, record.town, record.county, record.country].filter(Boolean).join(", ");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button button-small";
+    remove.textContent = "Remove address";
+    remove.addEventListener("click", async () => {
+      if (!currentUser) return;
+      remove.disabled = true;
+      try {
+        await deleteDoc(doc(db, "users", currentUser.uid, "addresses", record.id));
+        await loadSavedAddresses(currentUser);
+        simpleFeedback(addressFeedback, "Address removed.");
+      } catch {
+        simpleFeedback(addressFeedback, "Could not remove this address. Check Firestore rules and try again.", true);
+        remove.disabled = false;
+      }
+    });
+    card.append(name, details, remove);
+    addressList.append(card);
+  });
+}
+
+async function loadSavedAddresses(user) {
+  if (!addressList || !db) return;
+  addressList.textContent = "Loading saved addresses…";
+  try {
+    const snapshot = await getDocs(collection(db, "users", user.uid, "addresses"));
+    const records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    records.sort((a, b) => Number(Boolean(b.isDefault)) - Number(Boolean(a.isDefault)));
+    renderSavedAddresses(records);
+  } catch (error) {
+    addressList.textContent = error?.code === "permission-denied"
+      ? "Saved addresses are waiting for the Firestore security rules deployment."
+      : "Saved addresses could not be loaded.";
+  }
+}
+
 function profileMessage(message, error = false) {
   if (!profileFeedback) return;
   profileFeedback.textContent = message;
@@ -106,7 +219,7 @@ if (!configReady) {
     if (sidebarName) sidebarName.textContent = user.displayName || "Customer account";
     if (sidebarEmail) sidebarEmail.textContent = user.email || "Signed in";
     if (avatar) avatar.textContent = (user.displayName || user.email || "NG").trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-    await loadTickets(user);
+    await Promise.all([loadTickets(user), loadOrders(user), loadSavedAddresses(user)]);
     profileName.value = user.displayName || "";
     profileEmail.value = user.email || "";
     signOutButton.disabled = false;
@@ -126,6 +239,72 @@ if (!configReady) {
     } catch (error) {
       profileMessage("Could not load your saved profile. Check that Cloud Firestore is enabled and its security rules are deployed.", true);
     }
+  });
+
+  addressForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser) return simpleFeedback(addressFeedback, "Please sign in again before saving.", true);
+    const values = Object.fromEntries(new FormData(addressForm).entries());
+    const record = {
+      fullName: String(values.fullName || "").trim(),
+      phone: String(values.phone || "").trim(),
+      address: String(values.address || "").trim(),
+      town: String(values.town || "").trim(),
+      county: String(values.county || "").trim(),
+      country: String(values.country || "").trim(),
+      isDefault: document.getElementById("saved-address-default").checked,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    if ([record.fullName, record.phone, record.address, record.town, record.country].some(value => !value)) {
+      return simpleFeedback(addressFeedback, "Complete the recipient, phone, address, town and country fields.", true);
+    }
+    const save = document.getElementById("save-address");
+    save.disabled = true;
+    simpleFeedback(addressFeedback, "Saving delivery address…");
+    try {
+      if (record.isDefault) {
+        const existing = await getDocs(collection(db, "users", currentUser.uid, "addresses"));
+        await Promise.all(existing.docs.map(item => updateDoc(item.ref, { isDefault: false, updatedAt: serverTimestamp() })));
+      }
+      await addDoc(collection(db, "users", currentUser.uid, "addresses"), record);
+      addressForm.reset();
+      document.getElementById("saved-address-country").value = "Kenya";
+      simpleFeedback(addressFeedback, "Delivery address saved.");
+      await loadSavedAddresses(currentUser);
+    } catch (error) {
+      simpleFeedback(addressFeedback, error?.code === "permission-denied"
+        ? "Firestore rules do not yet allow saved addresses. Deploy the latest rules first."
+        : "Could not save this address. Please try again.", true);
+    } finally { save.disabled = false; }
+  });
+
+  passwordForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser) return simpleFeedback(passwordFeedback, "Please sign in again.", true);
+    const currentPassword = passwordForm.elements.currentPassword.value;
+    const newPassword = passwordForm.elements.newPassword.value;
+    const confirmPassword = passwordForm.elements.confirmPassword.value;
+    if (newPassword.length < 8) return simpleFeedback(passwordFeedback, "Use at least 8 characters for the new password.", true);
+    if (newPassword !== confirmPassword) return simpleFeedback(passwordFeedback, "The new passwords do not match.", true);
+    const button = document.getElementById("change-password-button");
+    button.disabled = true;
+    simpleFeedback(passwordFeedback, "Verifying your current password…");
+    try {
+      const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+      await reauthenticateWithCredential(currentUser, credential);
+      await updatePassword(currentUser, newPassword);
+      passwordForm.reset();
+      simpleFeedback(passwordFeedback, "Your password has been updated.");
+    } catch (error) {
+      const messages = {
+        "auth/wrong-password": "Your current password is incorrect.",
+        "auth/invalid-credential": "Your current password is incorrect.",
+        "auth/weak-password": "Choose a stronger password with at least 8 characters.",
+        "auth/requires-recent-login": "Please sign in again, then retry changing your password."
+      };
+      simpleFeedback(passwordFeedback, messages[error?.code] || "Password could not be updated. Check your current password and try again.", true);
+    } finally { button.disabled = false; }
   });
 
   ticketForm?.addEventListener("submit", async event => {
