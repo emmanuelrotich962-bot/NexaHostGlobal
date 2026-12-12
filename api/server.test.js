@@ -22,7 +22,7 @@ test("GET /health returns a healthy response and request ID", async () => {
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.status, "ok");
-    assert.equal(body.service, "nexahostglobal-api");
+    assert.equal(body.service, "metahostglobal-api");
     assert.ok(response.headers.get("x-request-id"));
     assert.equal(body.requestId, response.headers.get("x-request-id"));
     assert.equal(response.headers.get("cache-control"), "no-store");
