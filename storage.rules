@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.admin == true; }
+
+    // Customers may manage only their own profile image.
+    match /profile-images/{uid}/{fileName} {
+      allow read: if (signedIn() && request.auth.uid == uid) || admin();
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if (signedIn() && request.auth.uid == uid) || admin();
+    }
+
+    // All other file storage remains closed until a specific feature is reviewed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

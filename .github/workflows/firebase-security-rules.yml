@@ -1,0 +1,63 @@
+name: Deploy NexaHostGlobal Firebase security rules
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'firestore.rules'
+      - 'storage.rules'
+      - 'firebase.json'
+      - '.github/workflows/firebase-security-rules.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Prepare Google service-account authentication
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::GitHub secret FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL is missing."
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
+          echo "GOOGLE_CLOUD_PROJECT=nexahostglobal" >> "$GITHUB_ENV"
+
+      - name: Identify deployment service account
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NEXAHOSTGLOBAL }}
+        run: |
+          CLIENT_EMAIL=$(printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);if(!j.client_email)process.exit(2);process.stdout.write(j.client_email)}catch(e){process.exit(2)}})")
+          if [ -z "$CLIENT_EMAIL" ]; then
+            echo "::error::The Firebase service-account secret is not valid JSON or has no client_email."
+            exit 1
+          fi
+          {
+            echo "### Firebase deployment identity"
+            printf 'GitHub Actions is deploying as: %s\n' "$CLIENT_EMAIL"
+            echo 'Required Google Cloud IAM role: Service Usage Viewer (roles/serviceusage.serviceUsageViewer) on project nexahostglobal.'
+            echo 'A project owner or administrator must enable the Firestore and Firebase Storage APIs if they are disabled.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployment identity recorded in the job summary."
+          
+      - name: Deploy Firestore rules
+        run: |
+          firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
+
+      - name: Deploy Storage rules
+        run: |
+          firebase deploy --only storage --project nexahostglobal --non-interactive

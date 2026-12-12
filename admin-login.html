@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264a">
+<meta name="description" content="Authorised administrator sign-in for NexaHostGlobal.">
+<title>Administrator sign in | NexaHostGlobal</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script src="assets/js/password-toggle.js" defer></script>
+<script type="module" src="assets/js/admin-login.js"></script>
+</head><body><div class="topline"></div>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="index.html">NexaHost<span>Global</span></a>
+<a class="button button-small nav-action" href="index.html">View website</a>
+</div></header>
+<main class="container admin-login-page">
+<section class="admin-login-card">
+<p class="eyebrow">Restricted access</p>
+<h1>Administrator <span>sign in</span></h1>
+<p class="admin-hint">This sign-in is only for accounts granted the administrator role. Customer registration is not available here.</p>
+<form id="admin-login-form" class="admin-login-form">
+<label for="admin-email">Administrator email</label>
+<input id="admin-email" name="email" type="email" autocomplete="username" required>
+<label for="admin-password">Password</label>
+<div class="password-field"><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="admin-password" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button></div>
+<button class="admin-button" id="admin-login-submit" type="submit">Sign in to admin</button>
+<p id="admin-login-feedback" class="admin-feedback" role="status" aria-live="polite"></p>
+</form>
+<a class="sidebar-back" href="account.html">Customer sign in</a>
+</section></main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">NexaHost<span>Global</span></a><p>© <span data-year></span> NexaHostGlobal.</p></div></footer>
+</body></html>
