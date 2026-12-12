@@ -11,7 +11,7 @@
 <div class="topline"></div>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html">NexaHost<span>Global</span></a>
-<button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="index.html">Website</a><a href="dashboard.html">Customer dashboard</a><a href="contact.html">Contact</a><a href="help.html">Help Centre</a></nav>
 <div class="admin-session"><span id="admin-identity" aria-live="polite">Administrator</span><button class="button button-small nav-action" id="admin-sign-out" type="button">Sign out</button></div>
 </div></header>
@@ -33,19 +33,15 @@
 <section class="admin-view" id="view-overview">
 <div class="admin-view-title"><div><p class="eyebrow">Business snapshot</p><h2>Overview</h2></div><span class="sample-tag">SAMPLE DATA</span></div>
 <div class="admin-stats">
-<article><small>Total customers</small><strong>5,000</strong><span>Capacity planning target</span></article>
-<article><small>Active hosting</small><strong>3,420</strong><span>Sample figure</span></article>
-<article><small>Active domains</small><strong>2,860</strong><span>Sample figure</span></article>
-<article><small>Open tickets</small><strong>28</strong><span>Sample figure</span></article>
+<article><small>Total customers</small><strong>—</strong><span>Live customer data not connected</span></article>
+<article><small>Active hosting</small><strong>—</strong><span>Hosting provider not connected</span></article>
+<article><small>Active domains</small><strong>—</strong><span>Registrar not connected</span></article>
+<article><small>Open tickets</small><strong>—</strong><span>Firestore rules pending</span></article>
 </div>
-<div class="admin-panels"><article class="admin-panel"><h3>Platform health</h3><div class="health-row"><span>Website frontend</span><b class="health-ok">Design ready</b></div><div class="health-row"><span>Customer authentication</span><b>Not connected</b></div><div class="health-row"><span>Payments</span><b>Not connected</b></div><div class="health-row"><span>Hosting provisioning</span><b>Not connected</b></div></article>
+<div class="admin-panels"><article class="admin-panel"><h3>Platform health</h3><div class="health-row"><span>Website frontend</span><b class="health-ok">Design ready</b></div><div class="health-row"><span>Customer authentication</span><b>Firebase Auth enabled</b></div><div class="health-row"><span>Payments</span><b>Not connected</b></div><div class="health-row"><span>Hosting provisioning</span><b>Not connected</b></div></article>
 <article class="admin-panel"><h3>Quick actions</h3><button class="quick-action" data-go="customers">View customers →</button><button class="quick-action" data-go="plans">Manage hosting plans →</button><button class="quick-action" data-go="tickets">Review support tickets →</button><button class="quick-action" data-go="reports">Open activity reports →</button></article></div>
 </section>
-<section class="admin-view" id="view-customers" hidden><div class="admin-view-title"><div><p class="eyebrow">Customer directory</p><h2>Customer management</h2></div><button class="admin-button" id="add-customer" type="button">＋ Add customer</button></div><div class="table-tools"><input class="admin-search" data-filter="customers-table" placeholder="Search name, email or status" aria-label="Search customers"><div class="table-actions"><span class="sample-tag" id="customer-live-status">LOADING LIVE DATA</span><button class="row-action" id="export-customers" type="button">Export CSV</button></div></div><div class="table-wrap"><table id="customers-table"><thead><tr><th>Customer</th><th>Email</th><th>Services</th><th>Status</th><th>Action</th></tr></thead><tbody id="customers-body"><tr><td colspan="5">Loading registered customer profiles…</td></tr></tbody>
-<tr><td>Alex Morgan</td><td>alex@example.test</td><td>2 hosting · 1 domain</td><td><span class="pill active">Active</span></td><td><button class="row-action" data-customer-view>View</button></td></tr>
-<tr><td>Jamie Lee</td><td>jamie@example.test</td><td>1 hosting · 2 domains</td><td><span class="pill pending">Pending</span></td><td><button class="row-action" data-customer-view>View</button></td></tr>
-<tr><td>Taylor Kim</td><td>taylor@example.test</td><td>1 hosting · 1 domain</td><td><span class="pill suspended">Suspended</span></td><td><button class="row-action" data-customer-view>View</button></td></tr>
-</tbody></table></div></section>
+<section class="admin-view" id="view-customers" hidden><div class="admin-view-title"><div><p class="eyebrow">Customer directory</p><h2>Customer management</h2></div><button class="admin-button" id="add-customer" type="button">＋ Add customer</button></div><div class="table-tools"><input class="admin-search" data-filter="customers-table" placeholder="Search name, email or status" aria-label="Search customers"><div class="table-actions"><span class="sample-tag" id="customer-live-status">LOADING LIVE DATA</span><button class="row-action" id="export-customers" type="button">Export CSV</button></div></div><div class="table-wrap"><table id="customers-table"><thead><tr><th>Customer</th><th>Email</th><th>Services</th><th>Status</th><th>Action</th></tr></thead><tbody id="customers-body"><tr><td colspan="5">Customer profiles will load after Firebase access is available.</td></tr></tbody></table></div></section>
 <section class="admin-view" id="view-plans" hidden><div class="admin-view-title"><div><p class="eyebrow">Products and resources</p><h2>Hosting plan management</h2></div><button class="admin-button" data-demo-action="Create hosting plan">＋ Create plan</button></div><div class="plan-grid">
 <article class="admin-panel"><span class="sample-tag">STARTER</span><h3>Starter Hosting</h3><strong class="plan-price">KSh 350 <small>/ month</small></strong><p>10 GB storage · 1 vCPU shared · 1 GB RAM limit</p><button class="row-action" data-demo-action="Edit Starter plan">Edit plan</button></article>
 <article class="admin-panel"><span class="sample-tag">BUSINESS</span><h3>Business Hosting</h3><strong class="plan-price">KSh 950 <small>/ month</small></strong><p>30 GB storage · 2 vCPU shared · 2 GB RAM limit</p><button class="row-action" data-demo-action="Edit Business plan">Edit plan</button></article>
