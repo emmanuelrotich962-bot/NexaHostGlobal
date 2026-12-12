@@ -16,6 +16,10 @@ const profileForm = document.getElementById("profile-form");
 const profileName = document.getElementById("profile-name");
 const profileEmail = document.getElementById("profile-email");
 const profilePhone = document.getElementById("profile-phone");
+const profileAddress = document.getElementById("profile-address");
+const profileTown = document.getElementById("profile-town");
+const profileCounty = document.getElementById("profile-county");
+const profileCountry = document.getElementById("profile-country");
 const profileFeedback = document.getElementById("profile-feedback");
 const saveProfileButton = document.getElementById("save-profile");
 const ticketForm = document.getElementById("support-ticket-form");
@@ -114,6 +118,10 @@ if (!configReady) {
         const data = snapshot.data();
         profileName.value = data.displayName || user.displayName || "";
         profilePhone.value = data.phone || "";
+        if (profileAddress) profileAddress.value = data.address || "";
+        if (profileTown) profileTown.value = data.town || "";
+        if (profileCounty) profileCounty.value = data.county || "";
+        if (profileCountry) profileCountry.value = data.country || "";
       }
     } catch (error) {
       profileMessage("Could not load your saved profile. Check that Cloud Firestore is enabled and its security rules are deployed.", true);
@@ -162,13 +170,18 @@ if (!configReady) {
     if (!currentUser) return profileMessage("Please sign in again before saving.", true);
     const displayName = profileName.value.trim();
     const phone = profilePhone.value.trim();
+    const address = profileAddress?.value.trim() || "";
+    const town = profileTown?.value.trim() || "";
+    const county = profileCounty?.value.trim() || "";
+    const country = profileCountry?.value.trim() || "";
     if (displayName.length < 2) return profileMessage("Enter a name with at least 2 characters.", true);
+    if ([phone, address, town, county, country].some(value => value.length > 180)) return profileMessage("One of the delivery details is too long.", true);
     saveProfileButton.disabled = true;
     profileMessage("Saving your profile…");
     try {
       const profileRef = doc(db, "users", currentUser.uid);
       const snapshot = await getDoc(profileRef);
-      const data = { displayName, email: currentUser.email || "", phone, updatedAt: serverTimestamp() };
+      const data = { displayName, email: currentUser.email || "", phone, address, town, county, country, updatedAt: serverTimestamp() };
       if (snapshot.exists()) {
         await updateDoc(profileRef, data);
       } else {
