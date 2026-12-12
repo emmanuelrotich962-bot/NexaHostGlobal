@@ -10,11 +10,11 @@ service cloud.firestore {
       allow read: if owner(uid) || admin();
       allow create: if owner(uid)
         && request.resource.data.keys().hasOnly([
-          'displayName', 'email', 'phone', 'photoURL', 'createdAt', 'updatedAt'
+          'displayName', 'email', 'phone', 'address', 'town', 'county', 'country', 'photoURL', 'createdAt', 'updatedAt'
         ]);
       allow update: if owner(uid)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'displayName', 'email', 'phone', 'photoURL', 'updatedAt'
+          'displayName', 'email', 'phone', 'address', 'town', 'county', 'country', 'photoURL', 'updatedAt'
         ]);
       allow delete: if false;
     }
