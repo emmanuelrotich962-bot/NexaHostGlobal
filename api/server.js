@@ -150,7 +150,7 @@ function createServer(options = {}) {
     if (req.method === "GET" && url.pathname === "/health") {
       return sendJson(res, 200, {
         status: "ok",
-        service: "nexahostglobal-api",
+        service: "metahostglobal-api",
         timestamp: new Date().toISOString(),
         requestId
       });
@@ -158,7 +158,7 @@ function createServer(options = {}) {
 
     if (req.method === "GET" && url.pathname === "/api/v1/status") {
       return sendJson(res, 200, {
-        name: "NexaHostGlobal API",
+        name: "METAHOSTGLOBAL API",
         version: "1.1.0",
         environment: process.env.NODE_ENV || "production",
         capabilities: {
@@ -200,7 +200,7 @@ if (require.main === module) {
   const port = Number(process.env.PORT || 10_000);
   const server = createServer();
   server.listen(port, "0.0.0.0", () => {
-    console.log(`NexaHostGlobal API listening on port ${port}`);
+    console.log(`METAHOSTGLOBAL API listening on port ${port}`);
   });
 
   const shutdown = () => server.close(() => process.exit(0));
