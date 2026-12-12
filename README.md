@@ -1,21 +1,32 @@
 # NexaHostGlobal
 
-A clean, independent project for a global domain discovery and web-hosting platform.
+A developing platform for domain discovery and website hosting services.
 
-## Current phase
-This repository currently contains the public landing-page preview only. Domain availability, registration, DNS changes, customer accounts, billing and hosting provisioning are not yet active.
+## Current development phase
 
-## Architecture
-- Frontend: static HTML/CSS/JavaScript, deployed through Render Static Site.
-- Backend: dedicated Supabase project `zevdvdgqelqvwknkqszh` (EU West).
-- Source control: this GitHub repository.
+The public frontend is being built and deployed as a static website. The pages currently provide service information and clearly labelled previews. Live domain availability, registrations, customer accounts, billing, DNS changes and hosting provisioning are not active.
 
-## Security principles
-- Never put Supabase service-role or secret keys in browser code.
-- Use server-side functions for privileged operations.
-- Enable row-level security on exposed tables and apply least-privilege policies.
-- Connect only authorised domain registrar/provider APIs.
-- Do not claim a domain is available until a provider confirms it.
+## Current stack
+
+- Frontend: HTML, CSS and JavaScript.
+- Source control: GitHub.
+- Frontend deployment: Render Static Site, tracking the `main` branch.
+- Backend and database: planned for a later phase after the frontend is complete and reviewed.
 
 ## Deployment
-Render should publish the repository root as a static site. No build command is required.
+
+Render publishes the repository root as a static site:
+- Build command: leave blank.
+- Publish directory: `.`.
+- Branch: `main`.
+
+Each commit to `main` triggers an automatic deployment.
+
+## Security and service accuracy
+
+- Never put private API keys, database service keys or provider credentials in browser code.
+- Privileged actions must be handled by a secure backend.
+- Use authorised registrar and hosting-provider integrations.
+- Do not claim that a domain is available until a registrar confirms it.
+- Publish actual provider-backed prices and renewal terms before enabling checkout.
+- Keep preview forms clearly labelled until message delivery and account services are connected.
