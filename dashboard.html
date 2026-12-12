@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522"><meta name="description" content="NexaHostGlobal customer dashboard design preview.">
+<title>Customer dashboard | NexaHostGlobal</title>
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/dashboard.css">
+<script src="assets/js/main.js" defer></script><script src="assets/js/dashboard.js" defer></script>
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="index.html">NexaHost<span>Global</span></a>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="domains.html">Domains</a><a href="hosting.html">Web hosting</a><a href="plans.html">Plans</a><a href="contact.html">Contact</a><a href="account.html">Customer account</a></nav>
+<a class="button button-small nav-action" href="account.html">Account preview</a>
+</div></header>
+<main class="container dashboard-page">
+<section class="dashboard-heading"><div><p class="eyebrow">Customer workspace</p><h1>Dashboard <span>overview</span></h1><p class="dashboard-subtitle">A single place to view the services and support linked to your account.</p></div><span class="status-label">Design preview</span></section>
+<div class="dashboard-warning" role="note"><strong>Preview only:</strong> This dashboard is not connected to customer accounts, billing, domains, hosting servers or support systems. No live service data is displayed.</div>
+<div class="dashboard-shell">
+<aside class="dashboard-sidebar"><div class="sidebar-user"><span class="preview-avatar">NG</span><div><strong>Customer account</strong><small>Sample workspace</small></div></div>
+<nav class="dashboard-menu" aria-label="Dashboard sections">
+<button class="dashboard-nav active" type="button" data-section="overview" aria-current="page">⌂ <span>Overview</span></button>
+<button class="dashboard-nav" type="button" data-section="domains">◎ <span>My domains</span></button>
+<button class="dashboard-nav" type="button" data-section="hosting">▣ <span>Hosting services</span></button>
+<button class="dashboard-nav" type="button" data-section="billing">▤ <span>Billing & invoices</span></button>
+<button class="dashboard-nav" type="button" data-section="support">◇ <span>Support tickets</span></button>
+<button class="dashboard-nav" type="button" data-section="settings">⚙ <span>Account settings</span></button>
+</nav><a class="sidebar-back" href="account.html">← Back to account page</a></aside>
+<div class="dashboard-content">
+<section class="dashboard-section" id="section-overview"><div class="content-title"><div><p class="eyebrow">Workspace summary</p><h2>Welcome to your workspace</h2></div><span class="preview-pill">SAMPLE DATA</span></div>
+<div class="dashboard-metrics"><article><small>Registered domains</small><strong>—</strong><span>Not connected</span></article><article><small>Hosting plans</small><strong>—</strong><span>Not connected</span></article><article><small>Open invoices</small><strong>—</strong><span>Not connected</span></article><article><small>Support requests</small><strong>—</strong><span>Not connected</span></article></div>
+<div class="dashboard-columns"><article class="dashboard-panel"><h3>Quick actions</h3><a href="domains.html">Explore domain services <span>→</span></a><a href="plans.html">Compare hosting plans <span>→</span></a><a href="contact.html">Contact customer support <span>→</span></a></article><article class="dashboard-panel"><h3>Account checklist</h3><p>Account registration <span class="muted-tag">Coming later</span></p><p>Service activation <span class="muted-tag">Coming later</span></p><p>Billing integration <span class="muted-tag">Coming later</span></p></article></div>
+</section>
+<section class="dashboard-section" id="section-domains" hidden><p class="eyebrow">Domain services</p><h2>My domains</h2><p class="section-description">Registered domains and DNS tools will appear here after a domain registrar integration is completed.</p><div class="empty-state"><strong>No domain records to display</strong><p>This preview is not connected to a registrar.</p><a class="button" href="domains.html">Explore domains</a></div></section>
+<section class="dashboard-section" id="section-hosting" hidden><p class="eyebrow">Hosting services</p><h2>My hosting</h2><p class="section-description">Hosting packages, service status, renewal dates and control-panel access will appear here after server provisioning is integrated.</p><div class="empty-state"><strong>No hosting services to display</strong><p>No hosting account has been created by this preview.</p><a class="button" href="plans.html">View plans</a></div></section>
+<section class="dashboard-section" id="section-billing" hidden><p class="eyebrow">Payments and invoices</p><h2>Billing & invoices</h2><p class="section-description">Invoices, payment history and subscription renewals will be shown after secure billing integration.</p><div class="empty-state"><strong>No invoices to display</strong><p>Payment processing is not connected.</p></div></section>
+<section class="dashboard-section" id="section-support" hidden><p class="eyebrow">Help centre</p><h2>Support tickets</h2><p class="section-description">Customer support requests and replies will be managed here after the support backend is available.</p><div class="empty-state"><strong>No support tickets to display</strong><p>This preview does not submit support requests.</p><a class="button" href="contact.html">Contact us</a></div></section>
+<section class="dashboard-section" id="section-settings" hidden><p class="eyebrow">Personal details</p><h2>Account settings</h2><p class="section-description">Profile, contact information, saved addresses and security settings will be managed here after authentication is connected.</p><div class="empty-state"><strong>Account settings are not connected</strong><p>Do not enter personal information into this preview.</p><a class="button" href="account.html">Account page</a></div></section>
+</div></div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html">NexaHost<span>Global</span></a><p>© <span data-year></span> NexaHostGlobal.</p><div><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></footer>
+</body></html>
