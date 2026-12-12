@@ -1,4 +1,4 @@
-# NexaHostGlobal
+# METAHOSTGLOBAL
 
 A developing platform for domain discovery and website hosting services.
 
