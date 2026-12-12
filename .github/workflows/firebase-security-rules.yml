@@ -49,15 +49,40 @@ jobs:
           {
             echo "### Firebase deployment identity"
             printf 'GitHub Actions is deploying as: %s\n' "$CLIENT_EMAIL"
-            echo 'Required Google Cloud IAM role: Service Usage Viewer (roles/serviceusage.serviceUsageViewer) on project nexahostglobal.'
-            echo 'A project owner or administrator must enable the Firestore and Firebase Storage APIs if they are disabled.'
+            echo
+            echo "### Required project IAM access"
+            echo "- Service Usage Viewer: roles/serviceusage.serviceUsageViewer (allows API-state inspection)."
+            echo "- Firebase Rules Admin: roles/firebaserules.admin (allows Firestore and Storage ruleset/release deployment)."
+            echo "- The Firestore and Firebase Storage APIs must be enabled on project nexahostglobal."
+            echo
+            echo "Grant only these required roles to this deployment identity, or an approved narrower custom role. Do not share the service-account private key."
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "Deployment identity recorded in the job summary."
-          
+
       - name: Deploy Firestore rules
-        run: |
-          firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
+        id: firestore
+        continue-on-error: true
+        run: firebase deploy --only firestore:rules --project nexahostglobal --non-interactive
 
       - name: Deploy Storage rules
+        id: storage
+        if: always()
+        continue-on-error: true
+        run: firebase deploy --only storage --project nexahostglobal --non-interactive
+
+      - name: Report deployment results
+        if: always()
+        env:
+          FIRESTORE_RESULT: ${{ steps.firestore.outcome }}
+          STORAGE_RESULT: ${{ steps.storage.outcome }}
         run: |
-          firebase deploy --only storage --project nexahostglobal --non-interactive
+          {
+            echo "### Firebase security-rules deployment results"
+            printf -- '- Firestore: %s\n' "$FIRESTORE_RESULT"
+            printf -- '- Storage: %s\n' "$STORAGE_RESULT"
+            echo
+            echo "Both services are attempted independently. A failed Firestore deployment no longer prevents the Storage attempt."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FIRESTORE_RESULT" != "success" ] || [ "$STORAGE_RESULT" != "success" ]; then
+            echo "::error::One or more Firebase security-rules deployments failed. Review the individual service logs and project IAM."
+            exit 1
+          fi
