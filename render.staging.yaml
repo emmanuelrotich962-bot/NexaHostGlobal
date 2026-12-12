@@ -24,7 +24,6 @@ projects:
           - type: web
             name: nexahostglobal-staging-site
             runtime: static
-            region: frankfurt
             branch: staging
             rootDir: ""
             buildCommand: ""
